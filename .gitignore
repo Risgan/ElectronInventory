@@ -1,0 +1,21 @@
+# Dependencias y artefactos de build
+node_modules/
+dist/
+out/
+
+# Carpeta del proyecto 01-electron (comenta esta línea si deseas subir el código fuente de 01-electron a Git)
+01-electron/
+
+# Datos locales SQLite, logs y respaldos temporales
+.local-userdata/
+*.db
+*.db-wal
+*.db-shm
+*.log
+npm-debug.log*
+
+# Entorno y sistema operativo
+.env
+.env.local
+.DS_Store
+Thumbs.db
