@@ -53,14 +53,24 @@ function registerAppMediaProtocol(): void {
   });
 }
 
+function resolveWindowIconPath(): string | undefined {
+  const candidates = [
+    path.join(app.getAppPath(), 'build', 'icon.png'),
+    path.join(__dirname, '../../build/icon.png')
+  ];
+  return candidates.find((p) => fs.existsSync(p));
+}
+
 function createMainWindow(): BrowserWindow {
+  const iconPath = resolveWindowIconPath();
   const mainWindow = new BrowserWindow({
     width: 1366,
     height: 820,
     minWidth: 1100,
     minHeight: 700,
     show: false,
-    title: 'Sistema de Inventario',
+    title: 'Inventario Electron',
+    icon: iconPath,
     backgroundColor: '#F8FAFC',
     webPreferences: {
       preload: path.join(__dirname, '../preload/index.js'),

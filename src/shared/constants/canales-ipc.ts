@@ -95,5 +95,11 @@ export const CANALES_IPC = {
     ACTUALIZAR: 'empresas:actualizar',
     SELECCIONAR: 'empresas:seleccionar',
     CAMBIAR_ESTADO: 'empresas:cambiarEstado'
+  },
+
+  IMPORTACION: {
+    DESCARGAR_PLANTILLA: 'importacion:descargarPlantilla',
+    EXPORTAR_DATOS: 'importacion:exportarDatos',
+    IMPORTAR_EXCEL: 'importacion:importarExcel'
   }
 } as const;

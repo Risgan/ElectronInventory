@@ -3,6 +3,7 @@ import { registerConfiguracionIpc } from './configuracion.ipc';
 import { registerDashboardIpc } from './dashboard.ipc';
 import { registerEmpresasIpc } from './empresas.ipc';
 import { registerExportacionIpc } from './exportacion.ipc';
+import { registerImportacionIpc } from './importacion.ipc';
 import { registerKardexIpc } from './kardex.ipc';
 import { registerMaestrosIpc } from './maestros.ipc';
 import { registerOperacionesIpc } from './operaciones.ipc';
@@ -19,4 +20,5 @@ export function registerAllIpcHandlers(getDb: () => AppDatabase): void {
   registerEmpresasIpc(getDb);
   registerReportesIpc(getDb);
   registerExportacionIpc(getDb);
+  registerImportacionIpc(getDb);
 }

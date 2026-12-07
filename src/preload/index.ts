@@ -118,6 +118,15 @@ const api: ElectronAPI = {
     actualizar: (input) => ipcRenderer.invoke(CANALES_IPC.EMPRESAS.ACTUALIZAR, input),
     seleccionar: (input) => ipcRenderer.invoke(CANALES_IPC.EMPRESAS.SELECCIONAR, input),
     cambiarEstado: (input) => ipcRenderer.invoke(CANALES_IPC.EMPRESAS.CAMBIAR_ESTADO, input)
+  },
+
+  importacion: {
+    descargarPlantilla: (input) =>
+      ipcRenderer.invoke(CANALES_IPC.IMPORTACION.DESCARGAR_PLANTILLA, input),
+    exportarDatos: (input) =>
+      ipcRenderer.invoke(CANALES_IPC.IMPORTACION.EXPORTAR_DATOS, input),
+    importarExcel: (input) =>
+      ipcRenderer.invoke(CANALES_IPC.IMPORTACION.IMPORTAR_EXCEL, input)
   }
 };
 

@@ -10,6 +10,7 @@ import {
   Settings,
   type LucideIcon,
 } from 'lucide-react';
+import logoIcon from '../assets/logo-icon.png';
 import { EmpresaSelector } from '../components/EmpresaSelector';
 import { useConfig } from '../context/ConfigContext';
 
@@ -106,6 +107,16 @@ export function AppShell({
     <div className="flex h-screen w-screen overflow-hidden bg-slate-50 text-slate-900">
       {/* Sidebar fijo 240px */}
       <aside className="flex w-60 shrink-0 flex-col bg-slate-900 text-slate-100 select-none">
+        <div className="flex items-center gap-2.5 border-b border-slate-800 px-3.5 py-2.5">
+          <img
+            src={logoIcon}
+            alt="Inventario Electron"
+            className="h-7 w-7 shrink-0 rounded-md bg-white p-0.5 object-contain"
+          />
+          <span className="truncate text-sm font-bold tracking-tight text-white">
+            Inventario <span className="font-semibold text-blue-300">Electron</span>
+          </span>
+        </div>
         <EmpresaSelector />
 
         <nav aria-label="Módulos principales" className="flex-1 space-y-1 overflow-y-auto px-3 py-4">

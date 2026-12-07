@@ -26,6 +26,13 @@ import type {
   ExportarPlanillaTomaFisicaInput,
   ExportarReabastecimientoInput
 } from './exportacion.types';
+import type {
+  ArchivoExcelResult,
+  ExportarExcelDatosInput,
+  ImportarExcelInput,
+  ImportarExcelResult,
+  PlantillaExcelInput
+} from './importacion.types';
 import type { KardexConsultaDTO, KardexFiltroDTO } from './kardex.types';
 import type {
   ActualizarBodegaInput,
@@ -233,5 +240,11 @@ export interface ElectronAPI {
     actualizar: (input: ActualizarEmpresaInput) => Promise<IpcResult<{ empresa: EmpresaDTO; estado: EstadoEmpresasDTO }>>;
     seleccionar: (input: SeleccionarEmpresaInput) => Promise<IpcResult<EstadoEmpresasDTO>>;
     cambiarEstado: (input: CambiarEstadoEmpresaInput) => Promise<IpcResult<EstadoEmpresasDTO>>;
+  };
+
+  importacion: {
+    descargarPlantilla: (input: PlantillaExcelInput) => Promise<IpcResult<ArchivoExcelResult>>;
+    exportarDatos: (input: ExportarExcelDatosInput) => Promise<IpcResult<ArchivoExcelResult>>;
+    importarExcel: (input: ImportarExcelInput) => Promise<IpcResult<ImportarExcelResult>>;
   };
 }

@@ -1,10 +1,11 @@
 import { useState, type FormEvent } from 'react';
-import { Building2, Check, Sparkles } from 'lucide-react';
+import { Check, Sparkles } from 'lucide-react';
 import {
   COLOR_EMPRESA_DEFAULT_ID,
   PALETA_COLORES_EMPRESA,
   getColorPastelById
 } from '@shared/constants/paleta-colores';
+import logoHorizontal from '../assets/logo-horizontal.png';
 import { Button, Input, useToast } from './ui';
 import { useConfig } from '../context/ConfigContext';
 
@@ -63,20 +64,12 @@ export function PrimeraEmpresaScreen() {
         />
 
         <div className="space-y-6 p-7">
-          <div className="space-y-2 text-center">
-            <div
-              className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl border shadow-sm transition-colors"
-              style={{
-                backgroundColor: colorSeleccionado.bgSoft,
-                borderColor: colorSeleccionado.border,
-                color: colorSeleccionado.text
-              }}
-            >
-              <Building2 className="h-6 w-6" />
-            </div>
-            <h1 className="text-xl font-bold tracking-tight text-slate-900">
-              Bienvenido al Sistema de Inventario
-            </h1>
+          <div className="space-y-3 text-center">
+            <img
+              src={logoHorizontal}
+              alt="Inventario Electron"
+              className="mx-auto h-14 w-auto object-contain"
+            />
             <p className="text-sm text-slate-500">
               Aún no tienes ninguna empresa registrada. Crea tu primera empresa para empezar;
               después podrás agregar más empresas, cada una con su propio inventario separado.

@@ -1,12 +1,14 @@
 appId: com.inventario.desktop.electron
-productName: Sistema de Inventario
+productName: Inventario Electron
 directories:
   buildResources: build
   output: dist
 files:
   - out/**/*
+  - build/icon.png
   - package.json
 win:
+  icon: build/icon.ico
   target:
     - target: nsis
       arch:
@@ -16,4 +18,7 @@ nsis:
   allowToChangeInstallationDirectory: true
   createDesktopShortcut: true
   createStartMenuShortcut: true
-  shortcutName: Sistema de Inventario
+  shortcutName: Inventario Electron
+  installerIcon: build/icon.ico
+  uninstallerIcon: build/icon.ico
+  installerHeaderIcon: build/icon.ico

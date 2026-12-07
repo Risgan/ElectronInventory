@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react';
-import { Building2, HardDrive, SlidersHorizontal } from 'lucide-react';
+import { Building2, FileSpreadsheet, HardDrive, SlidersHorizontal } from 'lucide-react';
 import { CopiasSeguridadTab } from './CopiasSeguridadTab';
+import { ImportarExportarTab } from './ImportarExportarTab';
 import { ParametrosReglasTab } from './ParametrosReglasTab';
 import { PerfilEmpresaTab } from './PerfilEmpresaTab';
 
-export type ConfiguracionTabId = 'perfil' | 'parametros' | 'backups';
+export type ConfiguracionTabId = 'perfil' | 'parametros' | 'backups' | 'importar-exportar';
 
 export interface ConfiguracionPageProps {
   initialTab?: string;
@@ -13,11 +14,17 @@ export interface ConfiguracionPageProps {
 const TABS: Array<{ id: ConfiguracionTabId; label: string; icon: typeof Building2 }> = [
   { id: 'perfil', label: 'Perfil de la Empresa', icon: Building2 },
   { id: 'parametros', label: 'Parámetros y Reglas', icon: SlidersHorizontal },
+  { id: 'importar-exportar', label: 'Importar / Exportar Excel', icon: FileSpreadsheet },
   { id: 'backups', label: 'Copias de Seguridad', icon: HardDrive }
 ];
 
 function resolveTab(tab?: string): ConfiguracionTabId {
-  if (tab === 'parametros' || tab === 'backups' || tab === 'perfil') {
+  if (
+    tab === 'parametros' ||
+    tab === 'backups' ||
+    tab === 'perfil' ||
+    tab === 'importar-exportar'
+  ) {
     return tab;
   }
   return 'perfil';
@@ -61,6 +68,7 @@ export function ConfiguracionPage({ initialTab }: ConfiguracionPageProps) {
 
       {activeTab === 'perfil' ? <PerfilEmpresaTab /> : null}
       {activeTab === 'parametros' ? <ParametrosReglasTab /> : null}
+      {activeTab === 'importar-exportar' ? <ImportarExportarTab /> : null}
       {activeTab === 'backups' ? <CopiasSeguridadTab /> : null}
     </div>
   );
