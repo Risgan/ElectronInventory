@@ -14,12 +14,14 @@
     "typecheck": "npm run typecheck:node && npm run typecheck:web",
     "test": "vitest run",
     "test:watch": "vitest",
-    "package:win": "npm run build && electron-builder --win --x64"
+    "package:win": "npm run build && electron-builder --win --x64",
+    "release:win": "npm run build && electron-builder --win --x64 --publish always"
   },
   "dependencies": {
     "adm-zip": "^0.5.16",
     "archiver": "^7.0.1",
     "decimal.js": "^10.5.0",
+    "electron-updater": "^6.8.11",
     "exceljs": "^4.4.0",
     "lucide-react": "^0.475.0",
     "recharts": "^2.15.1",

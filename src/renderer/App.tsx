@@ -59,6 +59,10 @@ export function App() {
     navigate('configuracion', { tab: 'backups' });
   }, [navigate]);
 
+  const handleQuickImportExport = useCallback(() => {
+    navigate('configuracion', { tab: 'importar-exportar' });
+  }, [navigate]);
+
   const renderActiveModule = () => {
     switch (activeModule) {
       case 'dashboard':
@@ -94,6 +98,7 @@ export function App() {
       activeModule={activeModule}
       onSelectModule={handleSelectModule}
       onQuickBackup={handleQuickBackup}
+      onQuickImportExport={handleQuickImportExport}
     >
       <div key={empresaActiva?.id ?? 'sin-empresa'}>{renderActiveModule()}</div>
     </AppShell>

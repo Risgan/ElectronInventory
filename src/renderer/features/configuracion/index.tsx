@@ -14,7 +14,7 @@ export interface ConfiguracionPageProps {
 const TABS: Array<{ id: ConfiguracionTabId; label: string; icon: typeof Building2 }> = [
   { id: 'perfil', label: 'Perfil de la Empresa', icon: Building2 },
   { id: 'parametros', label: 'Parámetros y Reglas', icon: SlidersHorizontal },
-  { id: 'importar-exportar', label: 'Importar / Exportar Excel', icon: FileSpreadsheet },
+  { id: 'importar-exportar', label: 'Carga Masiva', icon: FileSpreadsheet },
   { id: 'backups', label: 'Copias de Seguridad', icon: HardDrive }
 ];
 

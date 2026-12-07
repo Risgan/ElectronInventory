@@ -101,5 +101,13 @@ export const CANALES_IPC = {
     DESCARGAR_PLANTILLA: 'importacion:descargarPlantilla',
     EXPORTAR_DATOS: 'importacion:exportarDatos',
     IMPORTAR_EXCEL: 'importacion:importarExcel'
+  },
+
+  ACTUALIZACION: {
+    OBTENER_ESTADO: 'actualizacion:obtenerEstado',
+    BUSCAR: 'actualizacion:buscar',
+    DESCARGAR: 'actualizacion:descargar',
+    INSTALAR: 'actualizacion:instalar',
+    EVENTO_ESTADO: 'actualizacion:eventoEstado'
   }
 } as const;

@@ -127,6 +127,23 @@ const api: ElectronAPI = {
       ipcRenderer.invoke(CANALES_IPC.IMPORTACION.EXPORTAR_DATOS, input),
     importarExcel: (input) =>
       ipcRenderer.invoke(CANALES_IPC.IMPORTACION.IMPORTAR_EXCEL, input)
+  },
+
+  actualizacion: {
+    obtenerEstado: () => ipcRenderer.invoke(CANALES_IPC.ACTUALIZACION.OBTENER_ESTADO),
+    buscar: () => ipcRenderer.invoke(CANALES_IPC.ACTUALIZACION.BUSCAR),
+    descargar: () => ipcRenderer.invoke(CANALES_IPC.ACTUALIZACION.DESCARGAR),
+    instalar: () => ipcRenderer.invoke(CANALES_IPC.ACTUALIZACION.INSTALAR),
+    onEstadoCambio: (listener) => {
+      const wrapped = (
+        _event: Electron.IpcRendererEvent,
+        payload: Parameters<typeof listener>[0]
+      ) => listener(payload);
+      ipcRenderer.on(CANALES_IPC.ACTUALIZACION.EVENTO_ESTADO, wrapped);
+      return () => {
+        ipcRenderer.removeListener(CANALES_IPC.ACTUALIZACION.EVENTO_ESTADO, wrapped);
+      };
+    }
   }
 };
 

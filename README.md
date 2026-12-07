@@ -212,7 +212,32 @@ Remove-Item -Recurse -Force "$env:APPDATA\Sistema de Inventario"
 
 ---
 
-## 8. Documentación del Proyecto y Trazabilidad de la Agencia
+## 8. Actualizaciones Automáticas (GitHub Releases)
+
+La aplicación usa **`electron-updater`** conectado al repositorio **`https://github.com/Risgan/ElectronInventory`**.
+
+### Cómo publicar una nueva versión
+1. Sube el número de versión en `package.json` (por ejemplo de `"1.0.0"` a `"1.0.1"`).
+2. Elige cualquiera de estas dos formas:
+   - **Forma automática (1 comando):** configura tu token personal de GitHub (`GH_TOKEN` con permiso `repo` / `contents:write`) y corre:
+     ```powershell
+     $env:GH_TOKEN="tu_token_de_github"
+     npm run release:win
+     ```
+     Esto compila, crea el Release en GitHub y sube el `.exe`, `.blockmap` y `latest.yml`. Luego entra a GitHub Releases y haz clic en **Publish release** (si se creó como borrador).
+   - **Forma manual:** corre `npm run package:win`, crea un nuevo Release en `https://github.com/Risgan/ElectronInventory/releases` con el tag `v1.0.1` y adjunta los 3 archivos generados en `dist\`:
+     - `Inventario Electron Setup 1.0.1.exe`
+     - `Inventario Electron Setup 1.0.1.exe.blockmap`
+     - `latest.yml`
+
+### Qué pasa en el PC del usuario
+- Al abrir **Inventario Electron** instalado, busca actualizaciones en segundo plano (sin fallar ni molestar si no hay internet). También puede hacer clic en **"Buscar actualizaciones"** abajo en la barra lateral.
+- Si hay versión nueva, aparece un banner superior para **Descargar actualización** (con barra de progreso) y luego **Reiniciar e instalar ahora** (haciendo respaldo automático previo de la empresa activa).
+- Todas las empresas, bases SQLite, fotos y backups en `%APPDATA%` se conservan intactos.
+
+---
+
+## 9. Documentación del Proyecto y Trazabilidad de la Agencia
 
 - **Especificación funcional:** [especificaci_n_sistema_de_inventario_desktop.md](../especificaci_n_sistema_de_inventario_desktop.md)
 - **Modelo Entidad-Relación (12 tablas):** [MER_sistema_inventario.md](../MER_sistema_inventario.md)

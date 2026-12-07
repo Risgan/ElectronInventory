@@ -1,4 +1,5 @@
 import type { EstadoTomaFisica } from '../constants/enums';
+import type { EstadoActualizacionDTO } from './actualizacion.types';
 import type {
   ActualizarParametrosInput,
   ActualizarPerfilEmpresaInput,
@@ -246,5 +247,13 @@ export interface ElectronAPI {
     descargarPlantilla: (input: PlantillaExcelInput) => Promise<IpcResult<ArchivoExcelResult>>;
     exportarDatos: (input: ExportarExcelDatosInput) => Promise<IpcResult<ArchivoExcelResult>>;
     importarExcel: (input: ImportarExcelInput) => Promise<IpcResult<ImportarExcelResult>>;
+  };
+
+  actualizacion: {
+    obtenerEstado: () => Promise<IpcResult<EstadoActualizacionDTO>>;
+    buscar: () => Promise<IpcResult<EstadoActualizacionDTO>>;
+    descargar: () => Promise<IpcResult<EstadoActualizacionDTO>>;
+    instalar: () => Promise<IpcResult<{ reiniciando: true }>>;
+    onEstadoCambio: (listener: (estado: EstadoActualizacionDTO) => void) => () => void;
   };
 }

@@ -5,6 +5,7 @@ import { app, BrowserWindow, net, protocol } from 'electron';
 import { closeDb, getDb } from './db/connection';
 import { getActiveCompanyId, resolveSafeMediaPath } from './db/paths';
 import { logger } from './infra/logger';
+import { initAutoUpdater } from './infra/updater';
 import { registerAllIpcHandlers } from './ipc/register-handlers';
 import { crearBackupAutomaticoSiAplica } from './modules/configuracion/backup-restore.service';
 import { initEmpresas } from './modules/empresas/empresas.service';
@@ -113,6 +114,7 @@ app.whenReady()
       logger.info('database', 'Sin empresas registradas aún; esperando creación de la primera empresa.');
     }
     registerAllIpcHandlers(getDb);
+    initAutoUpdater();
     createMainWindow();
 
     app.on('activate', () => {
